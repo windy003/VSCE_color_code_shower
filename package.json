@@ -1,0 +1,61 @@
+{
+  "name": "color-highlight",
+  "displayName": "Color Highlight",
+  "description": "自动识别代码中的颜色代码并显示颜色背景",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Color Highlight",
+      "properties": {
+        "colorHighlight.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用或禁用颜色高亮功能"
+        },
+        "colorHighlight.markerType": {
+          "type": "string",
+          "enum": [
+            "background",
+            "underline",
+            "dot-before",
+            "dot-after"
+          ],
+          "default": "background",
+          "description": "颜色标记类型"
+        },
+        "colorHighlight.hexFormat": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "RRGGBBAA",
+            "AARRGGBB"
+          ],
+          "default": "auto",
+          "description": "8位十六进制颜色格式（auto: 自动检测, RRGGBBAA: Web标准, AARRGGBB: Android格式）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
