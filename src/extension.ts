@@ -250,6 +250,17 @@ function createDecorationType(color: string, markerType: string): vscode.TextEdi
                     margin: '0 0 0 4px'
                 }
             });
+        case 'box-before':
+            return vscode.window.createTextEditorDecorationType({
+                before: {
+                    contentText: '  ',
+                    backgroundColor: color,
+                    border: '1px solid #000000',
+                    margin: '0 4px 0 0',
+                    width: '1em',
+                    height: '1em'
+                }
+            });
         default:
             return vscode.window.createTextEditorDecorationType({
                 backgroundColor: color,

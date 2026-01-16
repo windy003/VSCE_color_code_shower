@@ -29,9 +29,10 @@
             "background",
             "underline",
             "dot-before",
-            "dot-after"
+            "dot-after",
+            "box-before"
           ],
-          "default": "background",
+          "default": "box-before",
           "description": "颜色标记类型"
         },
         "colorHighlight.hexFormat": {
