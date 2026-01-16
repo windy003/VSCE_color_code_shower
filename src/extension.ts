@@ -208,90 +208,24 @@ function updateDecorations(editor: vscode.TextEditor) {
     decorationTypes.clear();
 
     // 应用新的装饰
-    const markerType = config.get<string>('markerType', 'background');
-
     colorRanges.forEach((ranges, color) => {
-        const decorationType = createDecorationType(color, markerType);
+        const decorationType = createDecorationType(color);
         decorationTypes.set(color, decorationType);
         editor.setDecorations(decorationType, ranges);
     });
 }
 
-function createDecorationType(color: string, markerType: string): vscode.TextEditorDecorationType {
-    // 计算亮度以确定文本颜色
-    const textColor = getContrastColor(color);
-
-    switch (markerType) {
-        case 'background':
-            return vscode.window.createTextEditorDecorationType({
-                backgroundColor: color,
-                color: textColor,
-                borderRadius: '2px'
-            });
-        case 'underline':
-            return vscode.window.createTextEditorDecorationType({
-                borderWidth: '0 0 2px 0',
-                borderStyle: 'solid',
-                borderColor: color
-            });
-        case 'dot-before':
-            return vscode.window.createTextEditorDecorationType({
-                before: {
-                    contentText: '●',
-                    color: color,
-                    margin: '0 4px 0 0'
-                }
-            });
-        case 'dot-after':
-            return vscode.window.createTextEditorDecorationType({
-                after: {
-                    contentText: '●',
-                    color: color,
-                    margin: '0 0 0 4px'
-                }
-            });
-        case 'box-before':
-            return vscode.window.createTextEditorDecorationType({
-                before: {
-                    contentText: '  ',
-                    backgroundColor: color,
-                    border: '1px solid #000000',
-                    margin: '0 4px 0 0',
-                    width: '1em',
-                    height: '1em'
-                }
-            });
-        default:
-            return vscode.window.createTextEditorDecorationType({
-                backgroundColor: color,
-                color: textColor
-            });
-    }
-}
-
-function getContrastColor(color: string): string {
-    // 解析颜色并计算亮度
-    let r = 0, g = 0, b = 0;
-
-    if (color.startsWith('#')) {
-        const hex = color.substring(1);
-        r = parseInt(hex.substring(0, 2), 16);
-        g = parseInt(hex.substring(2, 4), 16);
-        b = parseInt(hex.substring(4, 6), 16);
-    } else if (color.toLowerCase().startsWith('rgb')) {
-        const match = color.match(/\d+/g);
-        if (match && match.length >= 3) {
-            r = parseInt(match[0]);
-            g = parseInt(match[1]);
-            b = parseInt(match[2]);
+function createDecorationType(color: string): vscode.TextEditorDecorationType {
+    return vscode.window.createTextEditorDecorationType({
+        before: {
+            contentText: '  ',
+            backgroundColor: color,
+            border: '1px solid #000000',
+            margin: '0 4px 0 0',
+            width: '1em',
+            height: '1em'
         }
-    }
-
-    // 使用相对亮度公式 (ITU-R BT.709)
-    const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-
-    // 如果背景色较暗，使用白色文字；否则使用黑色文字
-    return luminance > 0.5 ? '#000000' : '#ffffff';
+    });
 }
 
 function clearDecorations(editor: vscode.TextEditor) {

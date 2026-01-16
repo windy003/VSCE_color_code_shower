@@ -23,18 +23,6 @@
           "default": true,
           "description": "启用或禁用颜色高亮功能"
         },
-        "colorHighlight.markerType": {
-          "type": "string",
-          "enum": [
-            "background",
-            "underline",
-            "dot-before",
-            "dot-after",
-            "box-before"
-          ],
-          "default": "box-before",
-          "description": "颜色标记类型"
-        },
         "colorHighlight.hexFormat": {
           "type": "string",
           "enum": [
