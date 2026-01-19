@@ -4,6 +4,8 @@ import * as vscode from 'vscode';
 const COLOR_PATTERNS = [
     // Hex 颜色: #RGB, #RRGGBB, #RRGGBBAA
     /#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/g,
+    // Android/Kotlin 0x 格式: 0xAARRGGBB 或 0xRRGGBB
+    /0x([0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/gi,
     // RGB/RGBA
     /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)/gi,
     // HSL/HSLA
@@ -165,6 +167,16 @@ function updateDecorations(editor: vscode.TextEditor) {
                         // #RRGGBBAA 格式 - 取前6位
                         color = '#' + hex.substring(0, 6);
                     }
+                }
+            } else if (color.toLowerCase().startsWith('0x')) {
+                // Android/Kotlin 0x 格式
+                const hex = color.substring(2);
+                if (hex.length === 8) {
+                    // 0xAARRGGBB 格式 - 跳过前两位透明度
+                    color = '#' + hex.substring(2, 8);
+                } else {
+                    // 0xRRGGBB 格式
+                    color = '#' + hex;
                 }
             } else if (color.toLowerCase().startsWith('rgb')) {
                 // RGB/RGBA 颜色 - 保持原样，VS Code 支持
